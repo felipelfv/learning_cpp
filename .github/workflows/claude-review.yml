@@ -1,3 +1,4 @@
+# retrieved and slightly changed from github.com/anthropics/claude-code-action
 name: Claude Code Review
 
 # runs automatically once when a pr is opened
