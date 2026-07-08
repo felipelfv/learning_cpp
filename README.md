@@ -13,13 +13,16 @@ examples/     R scripts demonstrating them
 ## OLS
 
 An ordinary least squares estimator. `ols_full()` returns the coefficients and
-their standard errors from `(X'X)^-1 X'y`.
+their standard errors. By default it solves via QR decomposition of `X` (like
+R's `lm()`), which avoids forming `X'X` and squaring the condition number;
+`method = "normal"` uses the textbook `(X'X)^-1 X'y` instead.
 
 ```r
 library(Rcpp)
 sourceCpp("estimators/ols.cpp")
 
-fit <- ols_full(cbind(1, x), y)
+fit <- ols_full(cbind(1, x), y)            # qr by default
+fit <- ols_full(cbind(1, x), y, "normal")  # textbook normal equations
 fit$coefficients   # intercept, slope
 fit$stderr         # standard errors
 ```
