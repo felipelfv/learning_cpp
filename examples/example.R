@@ -8,7 +8,11 @@ x <- runif(100, 0, 10)
 y <- 2 + 1.5 * x + rnorm(100, sd = 2)
 X <- cbind(1, x)
 
-ols <- as.numeric(ols_full(X, y)$coefficients)
+# qr (default) and normal equations give the same estimates on well-conditioned data
+ols_qr     <- as.numeric(ols_full(X, y, method = "qr")$coefficients)
+ols_normal <- as.numeric(ols_full(X, y, method = "normal")$coefficients)
+
+ols <- ols_qr
 
 png("examples/plot.png", width = 800, height = 600)
 plot(x, y, pch = 19, col = "steelblue")
