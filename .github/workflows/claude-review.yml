@@ -26,3 +26,4 @@ jobs:
             edge cases, and code quality. Post a short summary comment, and
             inline comments on the specific lines where you find issues.
           track_progress: true
+          show_full_output: true
