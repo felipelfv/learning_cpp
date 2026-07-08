@@ -1,9 +1,9 @@
 name: Claude Code Review
 
-# runs automatically on every new pr and every push to an open pr
+# runs automatically once when a pr is opened
 on:
   pull_request:
-    types: [opened, synchronize]
+    types: [opened]
 
 jobs:
   claude-review:
